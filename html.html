@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScorpX — Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0b;
+    --card: #121212;
+    --panel: #171717;
+    --border: #262626;
+    --border-hover: #3d3d3d;
+    --text: #f2f2f2;
+    --muted: #8f8f8f;
+    --white: #f5f5f5;
+    --black: #0d0d0d;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #181818 0%, #090909 65%);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card);
+    border: 1px solid #1f1f1f;
+    border-radius: 18px;
+    padding: 22px 18px 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sigma {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #1c1c1c;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--text);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .card:hover .sigma {
+    border-color: #444;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.08);
+  }
+
+  .title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.4px;
+  }
+
+  .title .ver {
+    transition: opacity 0.2s ease;
+  }
+
+  /* File Box */
+  .file-box {
+    margin-top: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: border-color 0.25s ease;
+  }
+
+  .file-box:hover {
+    border-color: #323232;
+  }
+
+  .file-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    word-break: break-all;
+  }
+
+  .file-status {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); }
+    70% { box-shadow: 0 0 0 7px rgba(255,255,255,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    margin-top: 14px;
+    height: 4px;
+    background: #232323;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 99px;
+    transition: width 0.35s ease;
+  }
+
+  /* Animated Download Button */
+  .download-btn {
+    position: relative;
+    overflow: hidden;
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--black);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--white);
+    cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.2s ease,
+                box-shadow 0.25s ease;
+  }
+
+  .download-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.35) 50%, transparent 80%);
+    transform: translateX(-130%);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+  }
+
+  .download-btn:hover::after {
+    transform: translateX(130%);
+  }
+
+  .download-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .download-btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .download-btn.active {
+    background: #d9d9d9;
+    pointer-events: none;
+  }
+
+  .download-btn.done {
+    background: #fff;
+    box-shadow: 0 0 26px rgba(255, 255, 255, 0.3);
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+    <header class="header">
+      <div class="sigma">Σ</div>
+      <h1 class="title">ScorpX <span class="ver" id="titleVer">v…</span></h1>
+    </header>
+
+    <section class="file-box">
+      <div class="file-name" id="fileName">ScorpX-v1.1.3.zip</div>
+      <div class="file-status">
+        <span class="dot"></span>
+        <span id="statusText">Checking package…</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </section>
+
+    <a id="downloadBtn" class="download-btn" href="ScorpX-v1.1.3.zip" download="ScorpX-v1.1.3.zip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span id="btnText">Download</span>
+    </a>
+  </main>
+
+  <script>
+    /* ============================================================
+       AUTO VERSION DETECTION
+       ------------------------------------------------------------
+       The version is read from the package filename itself:
+         ScorpX-v1.1.3.zip  ->  "1.1.3"
+       Detection order:
+         1) version.txt  (contains the filename, e.g. "ScorpX-v1.1.4.zip")
+         2) HEAD-probe each candidate zip below
+         3) Fallback to DEFAULT_FILE (works even on file:// pages)
+       ============================================================ */
+
+    const DEFAULT_FILE = 'ScorpX-v1.1.3.zip';
+
+    // Add any other file names you want the page to probe, newest first.
+    const CANDIDATE_FILES = [
+      'ScorpX-v1.1.4.zip',
+      'ScorpX-v1.1.3.zip'
+    ];
+
+    const els = {
+      titleVer: document.getElementById('titleVer'),
+      fileName: document.getElementById('fileName'),
+      statusText: document.getElementById('statusText'),
+      btn: document.getElementById('downloadBtn'),
+      btnText: document.getElementById('btnText'),
+      progressBar: document.getElementById('progressBar')
+    };
+
+    let currentFile = DEFAULT_FILE;
+    let busy = false;
+
+    /* Pull the version number out of a filename. */
+    function parseVersion(name) {
+      const m = name.match(/v?(\d+(?:\.\d+)+)/i);
+      return m ? m[1] : null;
+    }
+
+    /* Apply a resolved filename to the whole UI. */
+    function applyFile(name) {
+      currentFile = name;
+
+      const version = parseVersion(name) || '1.0.0';
+
+      els.titleVer.textContent = 'v' + version;
+      els.fileName.textContent = name;
+      els.btn.href = name;
+      els.btn.setAttribute('download', name);
+      els.btnText.textContent = 'Download ' + name;
+      els.statusText.textContent = 'Ready to download • v' + version;
+      document.title = 'ScorpX v' + version + ' — Download';
+    }
+
+    /* Try to read version.txt which simply holds the filename. */
+    async function readVersionTxt() {
+      try {
+        const res = await fetch('version.txt', { cache: 'no-store' });
+        if (!res.ok) return null;
+        const raw = (await res.text()).trim();
+        if (!raw) return null;
+        // Take first token; support "ScorpX-v1.1.4.zip" or "v1.1.4"
+        const token = raw.split(/\s+/)[0].replace(/^["']|["']$/g, '');
+        if (/\.zip$/i.test(token)) return token;
+        const ver = parseVersion(token);
+        return ver ? 'ScorpX-v' + ver + '.zip' : null;
+      } catch {
+        return null; // file:// or missing
+      }
+    }
+
+    /* HEAD-probe a candidate to see if it exists next to the page. */
+    async function probeFile(name) {
+      try {
+        const res = await fetch(name, { method: 'HEAD', cache: 'no-store' });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    /* Main detection routine. */
+    async function detectPackage() {
+      els.statusText.textContent = 'Checking package…';
+
+      // 1) version.txt
+      const fromTxt = await readVersionTxt();
+      if (fromTxt) {
+        applyFile(fromTxt);
+        els.statusText.textContent = 'Package detected • ' + fromTxt;
+        return;
+      }
+
+      // 2) probe candidate zips
+      for (const candidate of CANDIDATE_FILES) {
+        if (await probeFile(candidate)) {
+          applyFile(candidate);
+          els.statusText.textContent = 'Package detected • ' + candidate;
+          return;
+        }
+      }
+
+      // 3) fallback — still parse the version from the default filename
+      applyFile(DEFAULT_FILE);
+      els.statusText.textContent = 'Ready to download • v' + (parseVersion(DEFAULT_FILE) || '?');
+    }
+
+    /* Download flow with animated state. */
+    els.btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+
+      els.btn.classList.add('active');
+      els.btnText.textContent = 'Downloading…';
+      els.statusText.textContent = 'The download should start now';
+      els.progressBar.style.width = '30%';
+
+      const link = document.createElement('a');
+      link.href = currentFile;
+      link.download = currentFile;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(() => { els.progressBar.style.width = '75%'; }, 350);
+
+      setTimeout(() => {
+        els.progressBar.style.width = '100%';
+        els.btn.classList.remove('active');
+        els.btn.classList.add('done');
+        els.btnText.textContent = 'Downloaded ✓';
+        els.statusText.textContent = 'Download complete';
+        busy = false;
+      }, 900);
+    });
+
+    // Kick off detection on load
+    detectPackage();
+  </script>
+</body>
+</html>
