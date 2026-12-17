@@ -49,7 +49,6 @@
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
   }
 
-  /* Tutorial card is wider to fit bigger screenshots */
   #tutorialView {
     max-width: 620px;
     padding: 26px 24px 26px;
@@ -57,7 +56,6 @@
 
   .hidden { display: none !important; }
 
-  /* View transitions */
   .view-enter { animation: viewIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
   @keyframes viewIn {
     from { opacity: 0; transform: translateY(14px) scale(0.98); }
@@ -68,7 +66,6 @@
     to { opacity: 0; transform: translateY(-10px) scale(0.98); }
   }
 
-  /* Header */
   .header {
     display: flex;
     align-items: center;
@@ -108,7 +105,6 @@
 
   .title .ver { transition: opacity 0.2s ease; }
 
-  /* File Box */
   .file-box {
     margin-top: 18px;
     background: var(--panel);
@@ -151,7 +147,6 @@
     100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
   }
 
-  /* Progress Bar */
   .progress-track {
     margin-top: 14px;
     height: 4px;
@@ -168,7 +163,6 @@
     transition: width 0.35s ease;
   }
 
-  /* Animated Download Button */
   .download-btn {
     position: relative;
     overflow: hidden;
@@ -248,7 +242,6 @@
 
   svg { flex-shrink: 0; }
 
-  /* ================= TUTORIAL VIEW ================= */
   .steps {
     margin-top: 22px;
     display: flex;
@@ -308,17 +301,57 @@
   .step-desc b { color: #f0f0f0; font-weight: 600; }
 
   .shot {
+    position: relative;
     margin-top: 16px;
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
     background: #0d0d0d;
+    cursor: zoom-in;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .shot:hover {
+    border-color: #4a4a4a;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 0 24px rgba(255,255,255,0.08);
+  }
+
+  .shot:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
   }
 
   .shot img {
     display: block;
     width: 100%;
     height: auto;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .shot:hover img { transform: scale(1.015); }
+
+  .shot::after {
+    content: "Click to view";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #e9e9e9;
+    border: 1px solid #333;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+  }
+
+  .shot:hover::after {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .shot.missing {
@@ -332,6 +365,7 @@
     background: repeating-linear-gradient(
       45deg, #101010, #101010 8px, #0c0c0c 8px, #0c0c0c 16px
     );
+    cursor: default;
   }
 
   .shot.missing img { display: none; }
@@ -339,11 +373,91 @@
   .shot.missing::before {
     content: "Missing image: " attr(data-img);
   }
+
+  .shot.missing::after { display: none; }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background: rgba(5, 5, 5, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .lightbox img {
+    max-width: min(1100px, 94vw);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid #333;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+    transform: scale(0.94);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    background: #111;
+  }
+
+  .lightbox.open img { transform: scale(1); }
+
+  .lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 1px solid #333;
+    color: #f2f2f2;
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+  }
+
+  .lightbox-close:hover {
+    background: #262626;
+    border-color: #555;
+    transform: scale(1.05);
+  }
+
+  .lightbox-close:active { transform: scale(0.95); }
+
+  .lightbox-caption {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 15, 15, 0.88);
+    border: 1px solid #303030;
+    color: #bdbdbd;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
 
-  <!-- ================= DOWNLOAD VIEW ================= -->
   <main class="card view-enter" id="downloadView">
     <header class="header">
       <div class="sigma">Σ</div>
@@ -371,7 +485,6 @@
     </a>
   </main>
 
-  <!-- ================= TUTORIAL VIEW ================= -->
   <main class="card hidden" id="tutorialView">
     <header class="header">
       <div class="sigma">Σ</div>
@@ -388,7 +501,7 @@
           First thing, unzip the file. Inside the unzipped folder there should be another
           file named the same — drag the <b>second</b> file, <b>not the first file</b>.
         </p>
-        <div class="shot" data-img="t1.png">
+        <div class="shot" data-img="t1.png" tabindex="0" role="button" aria-label="View step 1 image">
           <img src="t1.png" alt="Step 1" onerror="this.parentElement.classList.add('missing')">
         </div>
       </section>
@@ -402,7 +515,7 @@
           Open Chrome and press on the <b>extension button</b>, then click
           <b>Manage extensions</b>.
         </p>
-        <div class="shot" data-img="t2.png">
+        <div class="shot" data-img="t2.png" tabindex="0" role="button" aria-label="View step 2 image">
           <img src="t2.png" alt="Step 2" onerror="this.parentElement.classList.add('missing')">
         </div>
       </section>
@@ -415,7 +528,7 @@
         <p class="step-desc">
           Press <b>Developer mode</b> on the top right side.
         </p>
-        <div class="shot" data-img="t3.png">
+        <div class="shot" data-img="t3.png" tabindex="0" role="button" aria-label="View step 3 image">
           <img src="t3.png" alt="Step 3" onerror="this.parentElement.classList.add('missing')">
         </div>
       </section>
@@ -429,7 +542,7 @@
           Drag the file that you unzipped into the extension list. When dragged, an
           <b>S icon</b> extension should appear on the extension list.
         </p>
-        <div class="shot" data-img="t4.png">
+        <div class="shot" data-img="t4.png" tabindex="0" role="button" aria-label="View step 4 image">
           <img src="t4.png" alt="Step 4" onerror="this.parentElement.classList.add('missing')">
         </div>
       </section>
@@ -442,7 +555,7 @@
         <p class="step-desc">
           Go to <b>eduten</b> and press there.
         </p>
-        <div class="shot" data-img="t5.png">
+        <div class="shot" data-img="t5.png" tabindex="0" role="button" aria-label="View step 5 image">
           <img src="t5.png" alt="Step 5" onerror="this.parentElement.classList.add('missing')">
         </div>
       </section>
@@ -455,7 +568,7 @@
         <p class="step-desc">
           Then enter your <b>key</b> on the extension.
         </p>
-        <div class="shot" data-img="t6.png">
+        <div class="shot" data-img="t6.png" tabindex="0" role="button" aria-label="View step 6 image">
           <img src="t6.png" alt="Step 6" onerror="this.parentElement.classList.add('missing')">
         </div>
       </section>
@@ -464,21 +577,15 @@
     <button class="btn-ghost" id="backBtn" type="button">Back to download</button>
   </main>
 
-  <script>
-    /* ============================================================
-       AUTO VERSION DETECTION
-       ------------------------------------------------------------
-       Version is read from the package filename itself:
-         ScorpX-v1.1.3.zip  ->  "1.1.3"
-       Order:
-         1) version.txt  (holds the filename, e.g. "ScorpX-v1.1.4.zip")
-         2) HEAD-probe each candidate zip below
-         3) Fallback to DEFAULT_FILE (works on file:// too)
-       ============================================================ */
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image">✕</button>
+    <img id="lightboxImg" src="" alt="Enlarged tutorial screenshot">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
 
+  <script>
     const DEFAULT_FILE = 'ScorpX-v1.1.3.zip';
 
-    // Add any other file names you want the page to probe, newest first.
     const CANDIDATE_FILES = [
       'ScorpX-v1.1.4.zip',
       'ScorpX-v1.1.3.zip'
@@ -493,13 +600,15 @@
       btn: document.getElementById('downloadBtn'),
       btnText: document.getElementById('btnText'),
       progressBar: document.getElementById('progressBar'),
-      backBtn: document.getElementById('backBtn')
+      backBtn: document.getElementById('backBtn'),
+      lightbox: document.getElementById('lightbox'),
+      lightboxImg: document.getElementById('lightboxImg'),
+      lightboxCaption: document.getElementById('lightboxCaption'),
+      lightboxClose: document.getElementById('lightboxClose')
     };
 
     let currentFile = DEFAULT_FILE;
     let busy = false;
-
-    /* ---------- Helpers ---------- */
 
     function parseVersion(name) {
       const m = name.match(/v?(\d+(?:\.\d+)+)/i);
@@ -565,15 +674,11 @@
       els.statusText.textContent = 'Ready to download • v' + (parseVersion(DEFAULT_FILE) || '?');
     }
 
-    /* ---------- Download verification ---------- */
-
-    // Returns 'ok' (file reachable), 'fail' (reachable host but file missing), or 'unknown' (file:// or blocked).
     async function verifyFile(name) {
       try {
         let res = await fetch(name, { method: 'HEAD', cache: 'no-store' });
         if (res.ok) return 'ok';
 
-        // Some servers reject HEAD — fall back to a 1-byte ranged GET.
         res = await fetch(name, {
           headers: { Range: 'bytes=0-0' },
           cache: 'no-store'
@@ -593,8 +698,6 @@
       document.body.removeChild(link);
     }
 
-    /* ---------- View switching ---------- */
-
     function showTutorial() {
       const dv = els.downloadView;
       const tv = els.tutorialView;
@@ -608,7 +711,7 @@
 
         tv.classList.remove('hidden');
         tv.classList.remove('view-enter');
-        void tv.offsetWidth; // restart animation
+        void tv.offsetWidth;
         tv.classList.add('view-enter');
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -634,15 +737,12 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 260);
 
-      // Reset download UI
       busy = false;
       els.btn.classList.remove('active', 'done');
       els.btnText.textContent = 'Download ' + currentFile;
       els.progressBar.style.width = '0%';
       els.statusText.textContent = 'Ready to download • v' + (parseVersion(currentFile) || '?');
     }
-
-    /* ---------- Download flow ---------- */
 
     els.btn.addEventListener('click', async (e) => {
       e.preventDefault();
@@ -655,7 +755,6 @@
       els.statusText.textContent = 'The download should start now';
       els.progressBar.style.width = '30%';
 
-      // Fire the actual download + start verification in parallel
       triggerBrowserDownload(currentFile);
       const verifyPromise = verifyFile(currentFile);
 
@@ -666,7 +765,6 @@
       const result = await verifyPromise;
 
       if (result === 'fail') {
-        // Verification check failed — stay on download view and let the user retry
         els.btn.classList.remove('active');
         els.progressBar.style.width = '0%';
         els.btnText.textContent = 'Retry download';
@@ -675,7 +773,6 @@
         return;
       }
 
-      // 'ok' = verified reachable, 'unknown' = local file:// (cannot verify, assume success)
       els.progressBar.style.width = '100%';
       els.btn.classList.remove('active');
       els.btn.classList.add('done');
@@ -690,7 +787,53 @@
 
     els.backBtn.addEventListener('click', showDownload);
 
-    // Kick off detection on load
+    function openLightbox(src, caption) {
+      els.lightboxImg.src = src;
+      els.lightboxCaption.textContent = caption || '';
+      els.lightbox.classList.add('open');
+      els.lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      els.lightbox.classList.remove('open');
+      els.lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      setTimeout(() => { els.lightboxImg.src = ''; }, 250);
+    }
+
+    document.querySelectorAll('.shot').forEach(shot => {
+      const img = shot.querySelector('img');
+
+      const handleOpen = () => {
+        if (shot.classList.contains('missing')) return;
+        const stepTitle = shot.closest('.step')?.querySelector('.step-title')?.textContent || '';
+        const stepNum = shot.closest('.step')?.querySelector('.step-num')?.textContent || '';
+        openLightbox(img.src, stepNum ? `Step ${stepNum} — ${stepTitle}` : stepTitle);
+      };
+
+      shot.addEventListener('click', handleOpen);
+      shot.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleOpen();
+        }
+      });
+    });
+
+    els.lightbox.addEventListener('click', (e) => {
+      if (e.target === els.lightbox || e.target === els.lightboxImg) closeLightbox();
+    });
+
+    els.lightboxClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && els.lightbox.classList.contains('open')) closeLightbox();
+    });
+
     detectPackage();
   </script>
 </body>
