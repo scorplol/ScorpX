@@ -33,19 +33,33 @@
     color: var(--text);
     font-family: 'Inter', sans-serif;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: flex-start;
     padding: 24px;
   }
 
   .card {
     width: 100%;
     max-width: 380px;
+    margin: auto 0;
     background: var(--card);
     border: 1px solid #1f1f1f;
     border-radius: 18px;
     padding: 22px 18px 20px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  }
+
+  .hidden { display: none !important; }
+
+  /* View transitions */
+  .view-enter { animation: viewIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .view-exit { animation: viewOut 0.26s ease forwards; }
+  @keyframes viewOut {
+    to { opacity: 0; transform: translateY(-10px) scale(0.98); }
   }
 
   /* Header */
@@ -84,9 +98,7 @@
     letter-spacing: 0.4px;
   }
 
-  .title .ver {
-    transition: opacity 0.2s ease;
-  }
+  .title .ver { transition: opacity 0.2s ease; }
 
   /* File Box */
   .file-box {
@@ -98,9 +110,7 @@
     transition: border-color 0.25s ease;
   }
 
-  .file-box:hover {
-    border-color: #323232;
-  }
+  .file-box:hover { border-color: #323232; }
 
   .file-name {
     font-size: 15px;
@@ -128,8 +138,8 @@
   }
 
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); }
-    70% { box-shadow: 0 0 0 7px rgba(255,255,255,0); }
+    0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); }
+    70%  { box-shadow: 0 0 0 7px rgba(255,255,255,0); }
     100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
   }
 
@@ -185,9 +195,7 @@
     pointer-events: none;
   }
 
-  .download-btn:hover::after {
-    transform: translateX(130%);
-  }
+  .download-btn:hover::after { transform: translateX(130%); }
 
   .download-btn:hover {
     background: #fff;
@@ -195,9 +203,7 @@
     transform: translateY(-1px);
   }
 
-  .download-btn:active {
-    transform: translateY(0) scale(0.97);
-  }
+  .download-btn:active { transform: translateY(0) scale(0.97); }
 
   .download-btn.active {
     background: #d9d9d9;
@@ -209,14 +215,128 @@
     box-shadow: 0 0 26px rgba(255, 255, 255, 0.3);
   }
 
-  svg {
+  .btn-ghost {
+    margin-top: 16px;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: var(--panel);
+    color: #e6e6e6;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+  }
+
+  .btn-ghost:hover {
+    background: #1c1c1c;
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost:active { transform: translateY(0) scale(0.98); }
+
+  svg { flex-shrink: 0; }
+
+  /* ================= TUTORIAL VIEW ================= */
+  .steps {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .step:hover {
+    border-color: #353535;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.05);
+    transform: translateY(-1px);
+  }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: #1f1f1f;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
     flex-shrink: 0;
+  }
+
+  .step-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.2px;
+  }
+
+  .step-desc {
+    margin-top: 9px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #a5a5a5;
+  }
+
+  .step-desc b { color: #e9e9e9; font-weight: 600; }
+
+  .shot {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0d0d0d;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .shot.missing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 12px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    background: repeating-linear-gradient(
+      45deg, #101010, #101010 8px, #0c0c0c 8px, #0c0c0c 16px
+    );
+  }
+
+  .shot.missing img { display: none; }
+
+  .shot.missing::before {
+    content: "Missing image: " attr(data-img);
   }
 </style>
 </head>
 <body>
 
-  <main class="card">
+  <!-- ================= DOWNLOAD VIEW ================= -->
+  <main class="card view-enter" id="downloadView">
     <header class="header">
       <div class="sigma">Σ</div>
       <h1 class="title">ScorpX <span class="ver" id="titleVer">v…</span></h1>
@@ -243,16 +363,96 @@
     </a>
   </main>
 
+  <!-- ================= TUTORIAL VIEW ================= -->
+  <main class="card hidden" id="tutorialView">
+    <header class="header">
+      <div class="sigma">Σ</div>
+      <h1 class="title">Tutorial</h1>
+    </header>
+
+    <div class="steps">
+      <section class="step">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <span class="step-title">Unzip the file</span>
+        </div>
+        <p class="step-desc">
+          First thing, unzip the file. Inside the unzipped folder there should be another
+          file named the same — drag the <b>second</b> file, <b>not the first file</b>.
+        </p>
+        <div class="shot" data-img="t1.png">
+          <img src="t1.png" alt="Step 1" onerror="this.parentElement.classList.add('missing')">
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <span class="step-title">Open Manage Extensions</span>
+        </div>
+        <p class="step-desc">
+          Open Chrome and press on the <b>extension button</b>, then click
+          <b>Manage extensions</b>.
+        </p>
+        <div class="shot" data-img="t2.png">
+          <img src="t2.png" alt="Step 2" onerror="this.parentElement.classList.add('missing')">
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <span class="step-title">Enable Developer Mode</span>
+        </div>
+        <p class="step-desc">
+          Press <b>Developer mode</b> on the top right side.
+        </p>
+        <div class="shot" data-img="t3.png">
+          <img src="t3.png" alt="Step 3" onerror="this.parentElement.classList.add('missing')">
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <span class="step-title">Drag in the extension</span>
+        </div>
+        <p class="step-desc">
+          Drag the file that you unzipped into the extension list. When dragged, an
+          <b>S icon</b> extension should appear on the extension list.
+        </p>
+        <div class="shot" data-img="t4.png">
+          <img src="t4.png" alt="Step 4" onerror="this.parentElement.classList.add('missing')">
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head">
+          <span class="step-num">5</span>
+          <span class="step-title">Go to Eduten</span>
+        </div>
+        <p class="step-desc">
+          Go to <b>eduten</b> and press there.
+        </p>
+        <div class="shot" data-img="t5.png">
+          <img src="t5.png" alt="Step 5" onerror="this.parentElement.classList.add('missing')">
+        </div>
+      </section>
+    </div>
+
+    <button class="btn-ghost" id="backBtn" type="button">Back to download</button>
+  </main>
+
   <script>
     /* ============================================================
        AUTO VERSION DETECTION
        ------------------------------------------------------------
-       The version is read from the package filename itself:
+       Version is read from the package filename itself:
          ScorpX-v1.1.3.zip  ->  "1.1.3"
-       Detection order:
-         1) version.txt  (contains the filename, e.g. "ScorpX-v1.1.4.zip")
+       Order:
+         1) version.txt  (holds the filename, e.g. "ScorpX-v1.1.4.zip")
          2) HEAD-probe each candidate zip below
-         3) Fallback to DEFAULT_FILE (works even on file:// pages)
+         3) Fallback to DEFAULT_FILE (works on file:// too)
        ============================================================ */
 
     const DEFAULT_FILE = 'ScorpX-v1.1.3.zip';
@@ -264,27 +464,29 @@
     ];
 
     const els = {
+      downloadView: document.getElementById('downloadView'),
+      tutorialView: document.getElementById('tutorialView'),
       titleVer: document.getElementById('titleVer'),
       fileName: document.getElementById('fileName'),
       statusText: document.getElementById('statusText'),
       btn: document.getElementById('downloadBtn'),
       btnText: document.getElementById('btnText'),
-      progressBar: document.getElementById('progressBar')
+      progressBar: document.getElementById('progressBar'),
+      backBtn: document.getElementById('backBtn')
     };
 
     let currentFile = DEFAULT_FILE;
     let busy = false;
 
-    /* Pull the version number out of a filename. */
+    /* ---------- Helpers ---------- */
+
     function parseVersion(name) {
       const m = name.match(/v?(\d+(?:\.\d+)+)/i);
       return m ? m[1] : null;
     }
 
-    /* Apply a resolved filename to the whole UI. */
     function applyFile(name) {
       currentFile = name;
-
       const version = parseVersion(name) || '1.0.0';
 
       els.titleVer.textContent = 'v' + version;
@@ -296,24 +498,21 @@
       document.title = 'ScorpX v' + version + ' — Download';
     }
 
-    /* Try to read version.txt which simply holds the filename. */
     async function readVersionTxt() {
       try {
         const res = await fetch('version.txt', { cache: 'no-store' });
         if (!res.ok) return null;
         const raw = (await res.text()).trim();
         if (!raw) return null;
-        // Take first token; support "ScorpX-v1.1.4.zip" or "v1.1.4"
         const token = raw.split(/\s+/)[0].replace(/^["']|["']$/g, '');
         if (/\.zip$/i.test(token)) return token;
         const ver = parseVersion(token);
         return ver ? 'ScorpX-v' + ver + '.zip' : null;
       } catch {
-        return null; // file:// or missing
+        return null;
       }
     }
 
-    /* HEAD-probe a candidate to see if it exists next to the page. */
     async function probeFile(name) {
       try {
         const res = await fetch(name, { method: 'HEAD', cache: 'no-store' });
@@ -323,11 +522,9 @@
       }
     }
 
-    /* Main detection routine. */
     async function detectPackage() {
       els.statusText.textContent = 'Checking package…';
 
-      // 1) version.txt
       const fromTxt = await readVersionTxt();
       if (fromTxt) {
         applyFile(fromTxt);
@@ -335,7 +532,6 @@
         return;
       }
 
-      // 2) probe candidate zips
       for (const candidate of CANDIDATE_FILES) {
         if (await probeFile(candidate)) {
           applyFile(candidate);
@@ -344,40 +540,134 @@
         }
       }
 
-      // 3) fallback — still parse the version from the default filename
       applyFile(DEFAULT_FILE);
       els.statusText.textContent = 'Ready to download • v' + (parseVersion(DEFAULT_FILE) || '?');
     }
 
-    /* Download flow with animated state. */
-    els.btn.addEventListener('click', (e) => {
+    /* ---------- Download verification ---------- */
+
+    // Returns 'ok' (file reachable), 'fail' (reachable host but file missing), or 'unknown' (file:// or blocked).
+    async function verifyFile(name) {
+      try {
+        let res = await fetch(name, { method: 'HEAD', cache: 'no-store' });
+        if (res.ok) return 'ok';
+
+        // Some servers reject HEAD — fall back to a 1-byte ranged GET.
+        res = await fetch(name, {
+          headers: { Range: 'bytes=0-0' },
+          cache: 'no-store'
+        });
+        return (res.ok || res.status === 206) ? 'ok' : 'fail';
+      } catch {
+        return location.protocol === 'file:' ? 'unknown' : 'fail';
+      }
+    }
+
+    function triggerBrowserDownload(name) {
+      const link = document.createElement('a');
+      link.href = name;
+      link.download = name;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* ---------- View switching ---------- */
+
+    function showTutorial() {
+      const dv = els.downloadView;
+      const tv = els.tutorialView;
+
+      dv.classList.remove('view-enter');
+      dv.classList.add('view-exit');
+
+      setTimeout(() => {
+        dv.classList.add('hidden');
+        dv.classList.remove('view-exit');
+
+        tv.classList.remove('hidden');
+        tv.classList.remove('view-enter');
+        void tv.offsetWidth; // restart animation
+        tv.classList.add('view-enter');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        busy = false;
+      }, 260);
+    }
+
+    function showDownload() {
+      const dv = els.downloadView;
+      const tv = els.tutorialView;
+
+      tv.classList.remove('view-enter');
+      tv.classList.add('view-exit');
+
+      setTimeout(() => {
+        tv.classList.add('hidden');
+        tv.classList.remove('view-exit');
+
+        dv.classList.remove('hidden');
+        dv.classList.remove('view-enter');
+        void dv.offsetWidth;
+        dv.classList.add('view-enter');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 260);
+
+      // Reset download UI
+      busy = false;
+      els.btn.classList.remove('active', 'done');
+      els.btnText.textContent = 'Download ' + currentFile;
+      els.progressBar.style.width = '0%';
+      els.statusText.textContent = 'Ready to download • v' + (parseVersion(currentFile) || '?');
+    }
+
+    /* ---------- Download flow ---------- */
+
+    els.btn.addEventListener('click', async (e) => {
       e.preventDefault();
       if (busy) return;
       busy = true;
 
       els.btn.classList.add('active');
+      els.btn.classList.remove('done');
       els.btnText.textContent = 'Downloading…';
       els.statusText.textContent = 'The download should start now';
       els.progressBar.style.width = '30%';
 
-      const link = document.createElement('a');
-      link.href = currentFile;
-      link.download = currentFile;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      // Fire the actual download + start verification in parallel
+      triggerBrowserDownload(currentFile);
+      const verifyPromise = verifyFile(currentFile);
 
-      setTimeout(() => { els.progressBar.style.width = '75%'; }, 350);
+      await new Promise(r => setTimeout(r, 350));
+      els.progressBar.style.width = '75%';
 
-      setTimeout(() => {
-        els.progressBar.style.width = '100%';
+      await new Promise(r => setTimeout(r, 550));
+      const result = await verifyPromise;
+
+      if (result === 'fail') {
+        // Verification check failed — stay on download view and let the user retry
         els.btn.classList.remove('active');
-        els.btn.classList.add('done');
-        els.btnText.textContent = 'Downloaded ✓';
-        els.statusText.textContent = 'Download complete';
+        els.progressBar.style.width = '0%';
+        els.btnText.textContent = 'Retry download';
+        els.statusText.textContent = 'Check failed — make sure the file is next to this page';
         busy = false;
-      }, 900);
+        return;
+      }
+
+      // 'ok' = verified reachable, 'unknown' = local file:// (cannot verify, assume success)
+      els.progressBar.style.width = '100%';
+      els.btn.classList.remove('active');
+      els.btn.classList.add('done');
+      els.btnText.textContent = 'Downloaded ✓';
+      els.statusText.textContent = result === 'ok'
+        ? 'Download verified — opening tutorial…'
+        : 'Download started — opening tutorial…';
+
+      await new Promise(r => setTimeout(r, 800));
+      showTutorial();
     });
+
+    els.backBtn.addEventListener('click', showDownload);
 
     // Kick off detection on load
     detectPackage();
