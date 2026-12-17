@@ -17,6 +17,8 @@ Access the page debugger backend
 Read and change all your data on all websites
 Display notifications
 Read and modify data that you copy and paste
+Also iam so sorry that its now only on third party download, we will do later avavable thro chrome store so it will be 100% secure. Iam very sorry for this.
+On download u can always scan the file.
 
 ID:
 ioiilmgdnbimbiiclkpphlpkbhmiifff
@@ -85,3 +87,5 @@ Alos here is the manifest.json :
     "open_in_tab": false
   }
 }
+Also here are the reazon for debbuger :
+When we did the auto solve this, we needed so it worked that when the AI did the exercize it would paste the continets into fields (it checks the eudten fields TRO EDUTEN SOURCE CODE) so this is why and we cant delete this.
