@@ -23,3 +23,5 @@ Read and modify data that you copy and paste
 ID:
 ioiilmgdnbimbiiclkpphlpkbhmiifff
 If you got this file, please dont share this to others. We made this app, and put hard work init. Thank you all users <3
+Also recently uploaded the sourcecode so nvm u can check it.
+Its inside ScorpX-v1.1.3 folder
